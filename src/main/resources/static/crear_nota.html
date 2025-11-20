@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Nota</title>
+</head>
+<body>
+
+<h2>Registrar Nota</h2>
+
+<form id="form">
+
+    <label>Estudiante:</label><br>
+    <select id="estudiante"></select><br><br>
+
+    <label>Materia:</label><br>
+    <select id="materia"></select><br><br>
+
+    <label>Valor:</label><br>
+    <input id="valor" type="number" step="0.01"><br><br>
+
+    <label>Porcentaje:</label><br>
+    <input id="porcentaje" type="number"><br><br>
+
+    <label>Descripción:</label><br>
+    <input id="descripcion"><br><br>
+
+    <button type="submit">Guardar</button>
+
+</form>
+
+<p id="msg"></p>
+
+<script>
+async function cargarDatos() {
+
+    const estRes = await fetch("/estudiantes");
+    const estudiantes = await estRes.json();
+
+    estudiantes.forEach(e => {
+        estudiante.innerHTML += `<option value="${e.id}">${e.nombre} - ${e.codigo}</option>`;
+    });
+
+    const matRes = await fetch("/materias");
+    const materias = await matRes.json();
+
+    materias.forEach(m => {
+        materia.innerHTML += `<option value="${m.id}">${m.nombre}</option>`;
+    });
+}
+
+cargarDatos();
+
+document.getElementById("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const data = {
+        valor: Number(valor.value),
+        porcentaje: Number(porcentaje.value),
+        descripcion: descripcion.value,
+        estudiante: { id: Number(estudiante.value) },
+        materia: { id: Number(materia.value) }
+    };
+
+    const res = await fetch("/notas", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    const json = await res.json();
+    document.getElementById("msg").innerText = json.message || "Nota creada!";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Profesor</title>
+</head>
+<body>
+    <h1>Registro de Profesor</h1>
+
+    <form id="form">
+        <label>Nombre:</label><br>
+        <input type="text" id="nombre"><br><br>
+
+        <label>Correo:</label><br>
+        <input type="email" id="correo"><br><br>
+
+        <label>Contraseña:</label><br>
+        <input type="password" id="contrasena"><br><br>
+
+        <label>Departamento:</label><br>
+        <input type="text" id="departamento"><br><br>
+
+        <button type="submit">Registrar</button>
+    </form>
+
+    <p id="msg"></p>
+
+    <a href="index.html">
+        <button>Volver</button>
+    </a>
+
+    <script>
+        document.getElementById("form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const prof = {
+                nombre: document.getElementById("nombre").value,
+                correo: document.getElementById("correo").value,
+                contrasena: document.getElementById("contrasena").value,
+                departamento: document.getElementById("departamento").value
+            };
+
+            const res = await fetch("/profesores", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(prof)
+            });
+
+            const out = await res.json();
+
+            if (res.ok) {
+                document.getElementById("msg").innerText = "Profesor registrado correctamente. Ahora inicie sesión.";
+                setTimeout(() => window.location.href = "login.html", 1500);
+            } else {
+                document.getElementById("msg").innerText = out.message || "Error al registrar";
+            }
+        });
+    </script>
+</body>
+</html>

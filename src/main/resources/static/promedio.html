@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Promedio</title>
+</head>
+<body>
+
+<h2>Consultar Promedio</h2>
+
+<div id="selector">
+    <label>ID del Estudiante:</label>
+    <input id="idEst" type="number">
+    <button onclick="buscar()">Buscar</button>
+</div>
+
+<h3>Promedio:</h3>
+<p id="resultado"></p>
+
+<script>
+let idAlumno = localStorage.getItem("idAlumno");
+
+if (idAlumno) {
+    document.getElementById("selector").style.display = "none";
+    buscar(idAlumno);
+}
+
+async function buscar(id = null) {
+    const ID = id || Number(idEst.value);
+
+    const res = await fetch("/notas/promedio/" + ID);
+    const prom = await res.json();
+
+    resultado.innerText = prom;
+}
+</script>
+
+</body>
+</html>

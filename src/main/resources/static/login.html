@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+
+<h2>Iniciar sesión</h2>
+
+<form id="loginForm">
+    <label>Nombre:</label><br>
+    <input type="text" id="nombre"><br><br>
+
+    <label>Contraseña:</label><br>
+    <input type="password" id="contrasena"><br><br>
+
+    <button type="submit">Ingresar</button>
+</form>
+
+<p id="msg"></p>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const data = {
+        nombre: document.getElementById("nombre").value,
+        contrasena: document.getElementById("contrasena").value
+    };
+
+    const res = await fetch("/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    const json = await res.json();
+
+    if (!res.ok) {
+        document.getElementById("msg").innerText = json.message;
+        return;
+    }
+
+    if (json.rol === "Profesor") {
+        window.location.href = "/profesor.html";
+    } else {
+        localStorage.setItem("idAlumno", json.id);
+        window.location.href = "/estudiante.html";
+    }
+});
+</script>
+
+</body>
+</html>

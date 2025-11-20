@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Materia</title>
+</head>
+<body>
+
+<h2>Registrar Materia</h2>
+
+<form id="form">
+    <label>Nombre:</label><br>
+    <input id="nombre"><br><br>
+
+    <label>Créditos:</label><br>
+    <input id="creditos" type="number"><br><br>
+
+    <button type="submit">Guardar</button>
+</form>
+
+<p id="msg"></p>
+
+<script>
+document.getElementById("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const data = {
+        nombre: nombre.value,
+        creditos: Number(creditos.value)
+    };
+
+    const res = await fetch("/materias", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    const json = await res.json();
+    document.getElementById("msg").innerText = json.message || "Materia creada!";
+});
+</script>
+
+</body>
+</html>

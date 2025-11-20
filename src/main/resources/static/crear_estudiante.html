@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Estudiante</title>
+</head>
+<body>
+
+<h2>Registrar Estudiante</h2>
+
+<form id="form">
+    <label>Nombre:</label><br>
+    <input id="nombre"><br><br>
+
+    <label>Correo:</label><br>
+    <input id="correo"><br><br>
+
+    <label>Contraseña:</label><br>
+    <input id="contrasena"><br><br>
+
+    <label>Código:</label><br>
+    <input id="codigo"><br><br>
+
+    <button type="submit">Guardar</button>
+</form>
+
+<p id="msg"></p>
+
+<script>
+document.getElementById("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const data = {
+        nombre: nombre.value,
+        correo: correo.value,
+        contrasena: contrasena.value,
+        codigo: codigo.value
+    };
+
+    const res = await fetch("/estudiantes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    const json = await res.json();
+    document.getElementById("msg").innerText = json.message || "Estudiante creado!";
+});
+</script>
+
+</body>
+</html>
+

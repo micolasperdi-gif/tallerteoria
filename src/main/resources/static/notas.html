@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Notas</title>
+</head>
+<body>
+
+<h2>Consultar Notas</h2>
+
+<div id="selector">
+    <label>ID del Estudiante:</label>
+    <input id="idEst" type="number">
+    <button onclick="buscarNotas()">Buscar</button>
+</div>
+
+<h3>Resultados:</h3>
+<ul id="lista"></ul>
+
+<script>
+let idAlumno = localStorage.getItem("idAlumno");
+
+if (idAlumno) {
+    document.getElementById("selector").style.display = "none";
+    buscarNotas(idAlumno);
+}
+
+async function buscarNotas(id = null) {
+    const ID = id || Number(idEst.value);
+
+    const res = await fetch("/notas/estudiante/" + ID);
+    const notas = await res.json();
+
+    lista.innerHTML = "";
+
+    notas.forEach(n => {
+        lista.innerHTML += `<li>${n.materia.nombre}: ${n.valor} (${n.porcentaje}%)</li>`;
+    });
+}
+</script>
+
+</body>
+</html>

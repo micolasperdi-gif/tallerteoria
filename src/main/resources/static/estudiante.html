@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel del Estudiante</title>
+</head>
+<body>
+
+<h1>Bienvenido Estudiante</h1>
+
+<ul>
+    <li><a href="notas.html">Mis Notas</a></li>
+    <li><a href="promedio.html">Mi Promedio</a></li>
+</ul>
+
+<button onclick="logout()">Cerrar sesión</button>
+
+<script>
+async function logout() {
+    await fetch("/auth/logout", { method: "POST" });
+    window.location.href = "/login.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel del Profesor</title>
+</head>
+<body>
+
+<h1>Bienvenido Profesor</h1>
+
+<ul>
+    <li><a href="crear_estudiante.html">Crear Estudiante</a></li>
+    <li><a href="crear_profesor.html">Crear Profesor</a></li>
+    <li><a href="crear_materia.html">Crear Materia</a></li>
+    <li><a href="crear_nota.html">Crear Nota</a></li>
+    <li><a href="notas.html">Ver Notas por estudiante</a></li>
+    <li><a href="promedio.html">Ver Promedio por estudiante</a></li>
+</ul>
+
+<button onclick="logout()">Cerrar sesión</button>
+
+<script>
+async function logout() {
+    await fetch("/auth/logout", { method: "POST" });
+    window.location.href = "/login.html";
+}
+</script>
+
+</body>
+</html>
